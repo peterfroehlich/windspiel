@@ -383,6 +383,19 @@ export const useStore = create<State>((set) => ({
   setAudioArmed: (on) => set({ audioArmed: on }),
   setConfig: (p) => set(s => {
     const config = { ...s.config, ...p }
+    // When switching to a different scale preset, apply its default root,
+    // reset octave offset, and apply its default tubeCount if specified —
+    // unless the caller explicitly provided those fields (e.g. loading a saved/shared config).
+    if (p.scaleId && p.scaleId !== s.config.scaleId) {
+      const nextScale = SCALES.find(sc => sc.id === p.scaleId)
+      if (nextScale) {
+        if (!('rootNote' in p)) config.rootNote = nextScale.root
+        if (!('octaveOffset' in p)) config.octaveOffset = 0
+        if (!('tubeCount' in p) && nextScale.tubeCount !== undefined) {
+          config.tubeCount = nextScale.tubeCount
+        }
+      }
+    }
     const tubes = computeTubes(config)
     // If the striker sits at the optimum it should TRACK the optimum when
     // retuning changes tube lengths (e.g. new material/scale/Ø). A manual

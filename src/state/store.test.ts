@@ -35,6 +35,37 @@ describe('store: tuning & tubes', () => {
     expect(t.every((x) => Math.abs(x.freq - 440) < 0.5)).toBe(true)
     expect(t[0].length_mm).toBeCloseTo(t[2].length_mm, 0)
   })
+
+  it('selecting a scale preset applies its root, resets octaveOffset, and applies its tubeCount', () => {
+    st().setConfig({ octaveOffset: 1 })
+    st().setConfig({ scaleId: 'zelda' })
+    expect(st().config.rootNote).toBe('D')
+    expect(st().config.tubeCount).toBe(5)
+    expect(st().config.octaveOffset).toBe(0)
+    expect(st().tubes.map((t) => t.note)).toEqual(['D4', 'F4', 'A4', 'B4', 'D5'])
+
+    st().setConfig({ scaleId: 'westminster' })
+    expect(st().config.rootNote).toBe('A')
+    expect(st().config.tubeCount).toBe(4)
+    expect(st().tubes.map((t) => t.note)).toEqual(['A4', 'D5', 'E5', 'F#5'])
+  })
+
+  it('selecting a scale preset without tubeCount applies its root while keeping current tubeCount', () => {
+    st().setConfig({ tubeCount: 8 })
+    st().setConfig({ scaleId: 'pentMinor' })
+    expect(st().config.rootNote).toBe('A')
+    expect(st().config.tubeCount).toBe(8)
+    expect(st().tubes.length).toBe(8)
+  })
+
+  it('explicit rootNote, tubeCount, and octaveOffset passed alongside scaleId are preserved', () => {
+    st().setConfig({ scaleId: 'zelda', rootNote: 'G', tubeCount: 7, octaveOffset: 1 })
+    expect(st().config.rootNote).toBe('G')
+    expect(st().config.tubeCount).toBe(7)
+    expect(st().config.octaveOffset).toBe(1)
+    expect(st().tubes.length).toBe(7)
+    expect(st().tubes[0].note).toBe('G5')
+  })
 })
 
 describe('store: per-tube overrides (advanced mode)', () => {

@@ -4,8 +4,9 @@ export interface ScalePreset {
   id: string
   label: string
   semitones: number[]
-  root: string              // default root (used when config doesn't override)
+  root: string              // default root (applied when selecting the preset)
   octave: number
+  tubeCount?: number        // optional default tube count (applied when selecting the preset)
   mood: Mood
 }
 
@@ -22,15 +23,15 @@ export const SCALES: ScalePreset[] = [
   { id: 'dom9',        label: 'Dominant 9th',       semitones: [0, 4, 7, 10, 14],                root: 'G', octave: 4, mood: 'bright' },
   { id: 'hawaiian',    label: 'Hawaiian',           semitones: [0, 2, 3, 4, 7, 9],               root: 'C', octave: 5, mood: 'bright' },
   { id: 'mongolian',   label: 'Mongolian',          semitones: [0, 2, 7, 9, 12],                 root: 'C', octave: 5, mood: 'bright' },
-  { id: 'westminster', label: 'Westminster',        semitones: [0, 5, 7, 9],                     root: 'A', octave: 4, mood: 'bright' },
+  { id: 'westminster', label: 'Westminster',        semitones: [0, 5, 7, 9],                     root: 'A', octave: 4, tubeCount: 4, mood: 'bright' },
   // Meditative — traditional Japanese & suspended colors
   { id: 'akebono',     label: 'Akebono (Japan)',    semitones: [0, 2, 3, 7, 8],                  root: 'D', octave: 5, mood: 'meditative' },
   { id: 'insen',       label: 'In Sen (Japan)',     semitones: [0, 1, 5, 7, 10],                 root: 'E', octave: 5, mood: 'meditative' },
-  { id: 'oli',         label: 'Oli (Hawaiian chant)', semitones: [0, 2, 2, 5, 7],                root: 'F', octave: 4, mood: 'meditative' },
+  { id: 'oli',         label: 'Oli (Hawaiian chant)', semitones: [0, 2, 2, 5, 7],                root: 'F', octave: 4, tubeCount: 6, mood: 'meditative' },
   { id: 'wholeTone',   label: 'Whole tone',         semitones: [0, 2, 4, 6, 8, 10],              root: 'D', octave: 5, mood: 'meditative' },
   { id: 'chinese',     label: 'Chinese',            semitones: [0, 3, 5, 8, 10],                 root: 'A', octave: 4, mood: 'meditative' },
   { id: 'balinese',    label: 'Balinese (gamelan)', semitones: [0, 1, 3, 7, 8],                  root: 'G', octave: 4, mood: 'meditative' },
-  { id: 'zelda',       label: 'Zelda',              semitones: [0, 3, 7, 9],                     root: 'D', octave: 4, mood: 'meditative' },
+  { id: 'zelda',       label: 'Zelda',              semitones: [0, 3, 7, 9],                     root: 'D', octave: 4, tubeCount: 5, mood: 'meditative' },
   // Dark — minor intervals, bittersweet clusters
   { id: 'pentMinor',   label: 'Pentatonic Minor',   semitones: [0, 3, 5, 7, 10],                 root: 'A', octave: 4, mood: 'dark' },
   { id: 'sakura',      label: 'Sakura (Japan)',     semitones: [0, 1, 5, 7, 8],                  root: 'A', octave: 4, mood: 'dark' },

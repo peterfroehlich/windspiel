@@ -59,13 +59,18 @@ describe('scaleFrequencies', () => {
     expect(notes).toEqual(['D4', 'F4', 'A4', 'B4', 'D5'])
   })
 
-  it('every scale has valid semitones, known root and mood', () => {
+  it('every scale has valid semitones, known root, mood, and optional tubeCount', () => {
     const moods = new Set(['bright', 'meditative', 'dark'])
     for (const s of SCALES) {
       expect(s.semitones.length).toBeGreaterThan(0)
       expect(s.semitones.every((st) => Number.isInteger(st) && st >= 0)).toBe(true)
       expect(NOTE_NAMES).toContain(s.root)
       expect(moods.has(s.mood)).toBe(true)
+      if (s.tubeCount !== undefined) {
+        expect(Number.isInteger(s.tubeCount)).toBe(true)
+        expect(s.tubeCount).toBeGreaterThanOrEqual(3)
+        expect(s.tubeCount).toBeLessThanOrEqual(12)
+      }
     }
   })
 })
