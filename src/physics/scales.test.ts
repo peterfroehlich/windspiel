@@ -52,6 +52,13 @@ describe('scaleFrequencies', () => {
     expect(notes).toEqual(['F4', 'G4', 'G4', 'A#4', 'C5', 'F5'])
   })
 
+  it('zelda preset gives D4, F4, A4, B4, D5', () => {
+    const s = SCALES.find((x) => x.id === 'zelda')!
+    expect(s).toBeDefined()
+    const notes = scaleFrequencies(s, 5).map((n) => n.note)
+    expect(notes).toEqual(['D4', 'F4', 'A4', 'B4', 'D5'])
+  })
+
   it('every scale has valid semitones, known root and mood', () => {
     const moods = new Set(['bright', 'meditative', 'dark'])
     for (const s of SCALES) {

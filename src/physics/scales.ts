@@ -30,6 +30,7 @@ export const SCALES: ScalePreset[] = [
   { id: 'wholeTone',   label: 'Whole tone',         semitones: [0, 2, 4, 6, 8, 10],              root: 'D', octave: 5, mood: 'meditative' },
   { id: 'chinese',     label: 'Chinese',            semitones: [0, 3, 5, 8, 10],                 root: 'A', octave: 4, mood: 'meditative' },
   { id: 'balinese',    label: 'Balinese (gamelan)', semitones: [0, 1, 3, 7, 8],                  root: 'G', octave: 4, mood: 'meditative' },
+  { id: 'zelda',       label: 'Zelda',              semitones: [0, 3, 7, 9],                     root: 'D', octave: 4, mood: 'meditative' },
   // Dark — minor intervals, bittersweet clusters
   { id: 'pentMinor',   label: 'Pentatonic Minor',   semitones: [0, 3, 5, 7, 10],                 root: 'A', octave: 4, mood: 'dark' },
   { id: 'sakura',      label: 'Sakura (Japan)',     semitones: [0, 1, 5, 7, 8],                  root: 'A', octave: 4, mood: 'dark' },
