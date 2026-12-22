@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
 import { getSkyboxPreset, SkyboxId } from './skyboxes'
+import { Surrounding } from './Surrounding'
 
 const VERTEX_SHADER = /* glsl */ `
 varying vec3 vDir;
@@ -156,10 +157,22 @@ vec3 renderNight(vec3 dir, float time) {
   col += vec3(0.38, 0.50, 0.70) * pow(moonDot, 140.0) * 0.90;
   col = mix(col, vec3(0.94, 0.96, 1.0) * craters, moonDisc);
 
-  // Low dark twilight mountain silhouette & ground
-  float ridge = ridgeProfile(az, 1.4, -0.02, 0.075);
-  float isGround = smoothstep(ridge + 0.006, ridge - 0.004, h);
-  vec3 groundCol = mix(vec3(0.020, 0.030, 0.055), vec3(0.048, 0.074, 0.125), smoothstep(-0.35, ridge, h));
+  // Low dark twilight city/ridge silhouette & distant warm skyline lights
+  float ridge = ridgeProfile(az, 1.4, -0.02, 0.065);
+  float cityBlock = floor(az * 24.0);
+  float blockH = hash12(vec2(cityBlock, 7.3)) * 0.055;
+  float skyline = max(ridge, -0.025 + blockH);
+  float isGround = smoothstep(skyline + 0.005, skyline - 0.004, h);
+  vec3 groundCol = mix(vec3(0.020, 0.028, 0.048), vec3(0.045, 0.068, 0.115), smoothstep(-0.35, skyline, h));
+  // Subtle twinkling distant warm city window lights below skyline
+  vec2 winGrid = vec2(az * 140.0, h * 180.0);
+  vec2 winCell = floor(winGrid);
+  vec2 winF = fract(winGrid);
+  float winOn = step(0.84, hash12(winCell + vec2(3.1, 9.7)));
+  float winBox = step(0.28, winF.x) * step(winF.x, 0.72) * step(0.28, winF.y) * step(winF.y, 0.72);
+  float winBand = smoothstep(-0.22, -0.04, h) * smoothstep(skyline - 0.005, skyline - 0.018, h);
+  vec3 winColor = mix(vec3(1.0, 0.78, 0.42), vec3(0.76, 0.88, 1.0), hash12(winCell + vec2(11.3, 2.7)));
+  groundCol += winColor * winOn * winBox * winBand * 0.45;
   col = mix(col, groundCol, isGround);
 
   return col;
@@ -458,10 +471,15 @@ export function Skybox({ skybox }: { skybox?: SkyboxId | string }) {
     <>
       <fog attach="fog" args={[preset.fogColor, preset.fogNear, preset.fogFar]} />
 
-      {/* 360-degree procedural skybox dome following camera position */}
-      <SkyDomeMesh shaderIndex={preset.shaderIndex} radius={45} followCamera />
+      {/* 360-degree procedural skybox dome (omitted when Skybox is Off) */}
+      {preset.hasSkyDome && (
+        <SkyDomeMesh shaderIndex={preset.shaderIndex} radius={45} followCamera />
+      )}
 
-      {/* Scene lighting matched to the active skybox */}
+      {/* Architectural surrounding & ceiling mount (omitted when Skybox is Off) */}
+      {preset.hasSurrounding && <Surrounding skybox={preset.id} />}
+
+      {/* Scene lighting matched to the active skybox / studio mode */}
       <ambientLight color={lighting.ambientColor} intensity={lighting.ambientIntensity} />
       <hemisphereLight
         args={[lighting.hemiSky, lighting.hemiGround, lighting.hemiIntensity]}
@@ -480,7 +498,9 @@ export function Skybox({ skybox }: { skybox?: SkyboxId | string }) {
 
       {/* Offline procedural IBL environment map matching the skybox for realistic metallic reflections */}
       <Environment key={preset.id} resolution={256} frames={1}>
-        <SkyDomeMesh shaderIndex={preset.shaderIndex} radius={20} followCamera={false} />
+        {preset.hasSkyDome && (
+          <SkyDomeMesh shaderIndex={preset.shaderIndex} radius={20} followCamera={false} />
+        )}
         {preset.lightformers.map((lf, idx) => (
           <Lightformer
             key={idx}

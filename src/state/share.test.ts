@@ -77,8 +77,8 @@ describe('share utility: config serialization, compression & backwards compatibi
     }
   })
 
-  it('round-trips all 5 skyboxes and rejects unknown skybox ids', () => {
-    for (const skybox of ['night', 'day', 'sunset', 'forest', 'aurora'] as const) {
+  it('round-trips Off mode and all 5 skyboxes and rejects unknown skybox ids', () => {
+    for (const skybox of ['none', 'night', 'day', 'sunset', 'forest', 'aurora'] as const) {
       const b64 = encodeConfigToBase64({ ...DEFAULT_CONFIG, skybox })
       const parsed = decodeConfigFromBase64(b64)
       expect(parsed?.skybox).toBe(skybox)

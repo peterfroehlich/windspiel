@@ -168,9 +168,11 @@ export const HELP: Record<string, string> = {
     'sustain. Tubes with overrides are highlighted; ⟲ resets one tube to the globals.',
 
   skybox:
-    '360° 3D environment skybox surrounding the wind chime. Choose between Midnight Stars, ' +
-    'Alpine Day, Golden Sunset, Zen Mist, and Northern Lights. Each skybox also updates the ' +
-    'scene lighting, atmospheric fog, and metallic reflections on the chime tubes.',
+    '360° 3D environment skybox and architectural surrounding where the wind chime hangs from ' +
+    'an overhead ceiling or spar. Choose Off (clean studio) or one of 5 scenes: City Balcony (Night), ' +
+    'Garden House (Day), Swamp House (Sunset), Japanese Veranda (Mist), and Sailing Boat (Aurora). ' +
+    'Surrounding walls, ceilings, railings, and posts automatically fade when between the camera ' +
+    'and the chime so your view is never blocked.',
 
   topPlate:
     'The suspension plate the whole chime hangs from — canopy, crown, or top disc in ' +

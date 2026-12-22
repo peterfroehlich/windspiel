@@ -406,13 +406,13 @@ describe('store: mountingStyle', () => {
 })
 
 describe('store: skybox', () => {
-  it('defaults to night skybox and switches across all 5 presets', () => {
+  it('defaults to night skybox and switches across Off mode and all 5 presets', () => {
     expect(st().config.skybox).toBe('night')
-    for (const id of ['day', 'sunset', 'forest', 'aurora', 'night'] as const) {
+    for (const id of ['none', 'day', 'sunset', 'forest', 'aurora', 'night'] as const) {
       st().setConfig({ skybox: id })
       expect(st().config.skybox).toBe(id)
     }
-    st().setConfig({ skybox: 'aurora' })
+    st().setConfig({ skybox: 'none' })
     st().reset()
     expect(st().config.skybox).toBe('night')
   })

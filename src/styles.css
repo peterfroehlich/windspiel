@@ -1816,8 +1816,8 @@ body { font-family: system-ui, sans-serif; color: #dfe3ea; }
 
 .skybox-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .skybox-card {
