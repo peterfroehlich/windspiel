@@ -41,7 +41,7 @@ export interface SkyboxPreset {
   lightformers: SkyboxLightformer[]
 }
 
-export const DEFAULT_SKYBOX: SkyboxId = 'night'
+export const DEFAULT_SKYBOX: SkyboxId = 'none'
 
 export const SKYBOXES: readonly SkyboxPreset[] = [
   {

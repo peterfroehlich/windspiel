@@ -42,6 +42,7 @@ describe('skyboxes presets', () => {
     expect(isSkyboxId(undefined)).toBe(false)
     expect(isSkyboxId(123)).toBe(false)
 
+    expect(DEFAULT_SKYBOX).toBe('none')
     expect(getSkyboxPreset('unknown').id).toBe(DEFAULT_SKYBOX)
     expect(getSkyboxPreset(undefined).id).toBe(DEFAULT_SKYBOX)
   })
