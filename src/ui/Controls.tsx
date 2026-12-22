@@ -22,6 +22,7 @@ import { estimateCut, freqToNote, calculateMaterialCalibration } from '../physic
 import { AudioPitchTracker } from '../audio/pitchDetector'
 import { downloadStrikerSTL, downloadTubeMountSTL, calculateTubeMountDimensions } from '../physics/stlExport'
 import { NotePicker } from './NotePicker'
+import { SKYBOXES, getSkyboxPreset, isSkyboxId } from '../scene/skyboxes'
 
 
 /** Config keys accepted on import (subset check against foreign JSON). */
@@ -323,6 +324,7 @@ export function Controls() {
         const cfg = { ...DEFAULT_CONFIG_KEYS.reduce((o, k) => (o[k] = data.config[k], o), {} as Record<string, unknown>) }
         // manualNotes array length sanity
         if (!Array.isArray(cfg.manualNotes)) cfg.manualNotes = [...DEFAULT_CONFIG.manualNotes]
+        if (!isSkyboxId(cfg.skybox)) cfg.skybox = DEFAULT_CONFIG.skybox
         useStore.getState().setConfig(cfg as never)
       } catch (err) {
         alert('Could not import: not a valid windspiel spec file.')
@@ -1135,8 +1137,39 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
 
 function OpticsSection() {
   const { config, setConfig } = useStore()
+  const activeSkybox = getSkyboxPreset(config.skybox)
   return (
     <>
+      <div className="skybox-picker">
+        <div className="row skybox-header">
+          <span className="label">Skybox</span>
+          <Help id="skybox" />
+          <span className="skybox-active-name">{activeSkybox.label}</span>
+        </div>
+        <div className="skybox-grid" role="group" aria-label="Skybox presets">
+          {SKYBOXES.map((s) => {
+            const isActive = activeSkybox.id === s.id
+            return (
+              <button
+                key={s.id}
+                type="button"
+                className={`skybox-card${isActive ? ' active' : ''}`}
+                aria-pressed={isActive}
+                aria-label={s.label}
+                title={`${s.label} — ${s.description}`}
+                onClick={() => setConfig({ skybox: s.id })}
+              >
+                <span
+                  className="skybox-swatch"
+                  style={{ background: s.previewBackground }}
+                />
+                <span className="skybox-label">{s.shortLabel}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      <div className="optics-divider" />
       <Select label="Top plate" value={config.plateShape} helpId="topPlate"
         options={PLATE_TYPES as unknown as { id: string; label: string }[]}
         onChange={(v) => setConfig({ plateShape: v })} />

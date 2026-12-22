@@ -1,5 +1,6 @@
 import { deflateSync, decompressSync, strToU8, strFromU8 } from 'fflate'
 import { DEFAULT_CONFIG, ChimeConfig } from './store'
+import { isSkyboxId } from '../scene/skyboxes'
 
 interface NodeBufferLike {
   from(data: Uint8Array | string, encoding?: string): {
@@ -101,7 +102,7 @@ const BOOLEAN_KEYS: (keyof ChimeConfig)[] = [
 
 const STRING_KEYS: (keyof ChimeConfig)[] = [
   'material', 'tuningMode', 'scaleId', 'rootNote', 'strikerMaterial',
-  'strikerForm', 'strikerMode', 'plateShape', 'plateColor', 'tubeAlignment',
+  'strikerForm', 'strikerMode', 'skybox', 'plateShape', 'plateColor', 'tubeAlignment',
   'mountingStyle', 'sailType', 'sailColor',
 ]
 
@@ -183,6 +184,10 @@ export function decodeConfigFromBase64(encoded: string): Partial<ChimeConfig> | 
 
     if (result.tubeAlignment && !['top', 'suspension', 'centerStrike'].includes(result.tubeAlignment)) {
       delete result.tubeAlignment
+    }
+
+    if (result.skybox && !isSkyboxId(result.skybox)) {
+      delete result.skybox
     }
 
     if (Array.isArray(parsed.manualNotes) && parsed.manualNotes.every((n: unknown) => typeof n === 'string')) {

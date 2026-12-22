@@ -1,6 +1,6 @@
 import { useRef, useMemo, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { OrbitControls, Environment, ContactShadows } from '@react-three/drei'
+import { OrbitControls, ContactShadows } from '@react-three/drei'
 import * as THREE from 'three'
 import { useStore, tubeSpec, tubeGeometry, tubeSuspension, tubeMountingPosition, effectiveStrikerDimensions, optimalSailDrop_mm } from '../state/store'
 import { MATERIALS, STRIKER_MATERIALS } from '../physics/materials'
@@ -9,6 +9,8 @@ import { audio } from '../audio/engine'
 import { partialExcitation } from '../physics/contact'
 import { tubeFrequencies } from '../physics/tubes'
 import { computeStringLinePoints, computeGrommetPositions } from './mounting'
+import { Skybox } from './Skybox'
+import { getSkyboxPreset } from './skyboxes'
 
 export const windSim = new WindSim()
 
@@ -562,14 +564,10 @@ function TopPlate() {
 export function ChimeScene() {
   const { config } = useStore()
   const dropY = config.tubeDrop_mm / 1000   // plate → tube-start gap
+  const skyPreset = getSkyboxPreset(config.skybox)
   return (
     <>
-      {/* no scene background: page CSS provides it, keeping the WebGL canvas
-          transparent so the "back" wind-line layer can pass behind the chime */}
-      <fog attach="fog" args={['#0b0e14', 4, 12]} />
-      <ambientLight intensity={0.3} />
-      <directionalLight position={[3, 6, 4]} intensity={2} castShadow />
-      <Environment preset="city" />
+      <Skybox skybox={config.skybox} />
       <group position={[0, 1.6, 0]}>
         <TopPlate />
         {Array.from({ length: config.tubeCount }, (_, i) => <TubeMesh key={i} index={i} />)}
@@ -578,7 +576,14 @@ export function ChimeScene() {
         <Strings />
         <Simulator />
       </group>
-      <ContactShadows position={[0, -0.4, 0]} opacity={0.4} scale={4} blur={2.5} far={2} />
+      <ContactShadows
+        position={[0, -0.4, 0]}
+        color={skyPreset.contactShadowColor}
+        opacity={skyPreset.contactShadowOpacity}
+        scale={4}
+        blur={2.5}
+        far={2}
+      />
       <OrbitControls target={[0, 1.2, 0]} enablePan={true} screenSpacePanning={true} minDistance={0.8} maxDistance={6} />
     </>
   )

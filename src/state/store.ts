@@ -4,6 +4,7 @@ import { SCALES, scaleFrequencies } from '../physics/scales'
 import { lengthForFrequency, noteToFreq, TubeSpec, tubeFrequencies, tubeDecay } from '../physics/tubes'
 import { strikeWeights } from '../physics/modes'
 import { optimalStrikerMass, solveStrikerHeight_mm, calculateStrikerDiameter_mm } from '../physics/contact'
+import { DEFAULT_SKYBOX, SkyboxId } from '../scene/skyboxes'
 
 export interface TubeConfig {
   note: string
@@ -52,7 +53,8 @@ export interface ChimeConfig {
   sailArea_cm2?: number         // wind-catcher surface area in cm² (default: 80 cm²)
   sailDrop_mm?: number          // dropper length from striker to sail (default: optimal whip ratio)
   volume: number
-  // Optics: top plate + sail shape/color
+  // Optics: skybox + top plate + sail shape/color
+  skybox: SkyboxId              // night | day | sunset | forest | aurora
   plateShape: string            // disc | ring | octagon | square
   plateRadius_mm: number
   plateColor: string
@@ -95,6 +97,7 @@ export const DEFAULT_CONFIG: ChimeConfig = {
   sailMass_g: 30,
   sailArea_cm2: 80,
   sailDrop_mm: 500,    // replaced below: optimal whip ratio
+  skybox: DEFAULT_SKYBOX,
   plateShape: 'disc',
   plateRadius_mm: 90,
   plateColor: '#3a2f24',

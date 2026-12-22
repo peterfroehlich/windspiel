@@ -77,6 +77,19 @@ describe('share utility: config serialization, compression & backwards compatibi
     }
   })
 
+  it('round-trips all 5 skyboxes and rejects unknown skybox ids', () => {
+    for (const skybox of ['night', 'day', 'sunset', 'forest', 'aurora'] as const) {
+      const b64 = encodeConfigToBase64({ ...DEFAULT_CONFIG, skybox })
+      const parsed = decodeConfigFromBase64(b64)
+      expect(parsed?.skybox).toBe(skybox)
+    }
+
+    const invalid = toBase64(JSON.stringify({ tubeCount: 6, skybox: 'mars' }))
+    const parsedInvalid = decodeConfigFromBase64(invalid)
+    expect(parsedInvalid?.tubeCount).toBe(6)
+    expect(parsedInvalid?.skybox).toBeUndefined()
+  })
+
   it('still decodes UNCOMPRESSED sharing URLs for backwards compatibility', () => {
     const legacyConfig: Partial<ChimeConfig> = {
       tubeCount: 8,

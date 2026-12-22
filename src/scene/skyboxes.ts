@@ -1,0 +1,233 @@
+export type SkyboxId = 'night' | 'day' | 'sunset' | 'forest' | 'aurora'
+
+export interface SkyboxLightConfig {
+  ambientColor: string
+  ambientIntensity: number
+  hemiSky: string
+  hemiGround: string
+  hemiIntensity: number
+  keyColor: string
+  keyIntensity: number
+  keyPosition: [number, number, number]
+  rimColor: string
+  rimIntensity: number
+  rimPosition: [number, number, number]
+}
+
+export interface SkyboxLightformer {
+  color: string
+  intensity: number
+  position: [number, number, number]
+  scale: [number, number, number] | number
+  form?: 'rect' | 'ring' | 'circle'
+}
+
+export interface SkyboxPreset {
+  id: SkyboxId
+  label: string
+  shortLabel: string
+  description: string
+  shaderIndex: number
+  previewBackground: string
+  fogColor: string
+  fogNear: number
+  fogFar: number
+  contactShadowColor: string
+  contactShadowOpacity: number
+  lighting: SkyboxLightConfig
+  lightformers: SkyboxLightformer[]
+}
+
+export const DEFAULT_SKYBOX: SkyboxId = 'night'
+
+export const SKYBOXES: readonly SkyboxPreset[] = [
+  {
+    id: 'night',
+    label: 'Midnight Stars',
+    shortLabel: 'Night',
+    description: 'Deep starry night sky with silver moonlight and twilight horizon',
+    shaderIndex: 0,
+    previewBackground:
+      'radial-gradient(circle at 72% 28%, rgba(226, 238, 255, 0.95) 0%, rgba(164, 198, 255, 0.35) 14%, transparent 34%), ' +
+      'radial-gradient(1.5px 1.5px at 22% 22%, #fff 90%, transparent 100%), ' +
+      'radial-gradient(1px 1px at 45% 36%, #cfe2ff 90%, transparent 100%), ' +
+      'radial-gradient(1px 1px at 84% 52%, #fff 90%, transparent 100%), ' +
+      'linear-gradient(180deg, #040813 0%, #0b162c 62%, #182b4a 88%, #070b14 100%)',
+    fogColor: '#0b1222',
+    fogNear: 6,
+    fogFar: 18,
+    contactShadowColor: '#02040a',
+    contactShadowOpacity: 0.45,
+    lighting: {
+      ambientColor: '#a8c2f0',
+      ambientIntensity: 0.32,
+      hemiSky: '#3b5a94',
+      hemiGround: '#0d1320',
+      hemiIntensity: 0.55,
+      keyColor: '#d4e4ff',
+      keyIntensity: 2.0,
+      keyPosition: [3, 6, 4],
+      rimColor: '#5c82cc',
+      rimIntensity: 0.75,
+      rimPosition: [-4, 2, -4],
+    },
+    lightformers: [
+      { form: 'circle', color: '#e6f0ff', intensity: 4.5, position: [4, 7, 4], scale: 3.5 },
+      { form: 'rect', color: '#7da8ff', intensity: 2.2, position: [-6, 3, -3], scale: [6, 3, 1] },
+      { form: 'rect', color: '#b8d0ff', intensity: 1.8, position: [6, 2, -5], scale: [5, 2.5, 1] },
+      { form: 'ring', color: '#3d5a8a', intensity: 1.2, position: [0, 8, 0], scale: 8 },
+    ],
+  },
+  {
+    id: 'day',
+    label: 'Alpine Day',
+    shortLabel: 'Day',
+    description: 'Clear sunlit azure sky with drifting cumulus clouds and alpine hills',
+    shaderIndex: 1,
+    previewBackground:
+      'radial-gradient(circle at 74% 26%, rgba(255, 252, 232, 0.98) 0%, rgba(255, 235, 175, 0.45) 18%, transparent 42%), ' +
+      'linear-gradient(180deg, #1655a4 0%, #4b9ee8 52%, #c9e7ff 80%, #3d634a 83%, #253d2e 100%)',
+    fogColor: '#b7daf5',
+    fogNear: 7,
+    fogFar: 22,
+    contactShadowColor: '#1d3024',
+    contactShadowOpacity: 0.32,
+    lighting: {
+      ambientColor: '#dcedff',
+      ambientIntensity: 0.38,
+      hemiSky: '#88c5ff',
+      hemiGround: '#4c6d4e',
+      hemiIntensity: 0.95,
+      keyColor: '#fff6e3',
+      keyIntensity: 2.7,
+      keyPosition: [4, 6, 5],
+      rimColor: '#99d1ff',
+      rimIntensity: 0.7,
+      rimPosition: [-5, 3, -3],
+    },
+    lightformers: [
+      { form: 'circle', color: '#fff8e5', intensity: 6.0, position: [5, 6, 6], scale: 3.2 },
+      { form: 'rect', color: '#ffffff', intensity: 2.6, position: [-5, 5, 3], scale: [8, 3, 1] },
+      { form: 'rect', color: '#8ac8ff', intensity: 2.0, position: [0, 9, -2], scale: [12, 12, 1] },
+      { form: 'rect', color: '#4d7856', intensity: 0.9, position: [0, -6, 0], scale: [14, 14, 1] },
+    ],
+  },
+  {
+    id: 'sunset',
+    label: 'Golden Sunset',
+    shortLabel: 'Sunset',
+    description: 'Warm golden-hour dusk with glowing low sun, backlit clouds, and water shimmer',
+    shaderIndex: 2,
+    previewBackground:
+      'radial-gradient(circle at 36% 68%, rgba(255, 235, 160, 0.98) 0%, rgba(255, 146, 68, 0.55) 20%, transparent 48%), ' +
+      'linear-gradient(180deg, #1b1740 0%, #7d3258 42%, #df6e3c 70%, #ffc86b 81%, #26162b 84%, #120b19 100%)',
+    fogColor: '#7a4552',
+    fogNear: 7,
+    fogFar: 20,
+    contactShadowColor: '#1a0c18',
+    contactShadowOpacity: 0.4,
+    lighting: {
+      ambientColor: '#ffb899',
+      ambientIntensity: 0.32,
+      hemiSky: '#ff8e66',
+      hemiGround: '#2d1c3b',
+      hemiIntensity: 0.75,
+      keyColor: '#ffb15e',
+      keyIntensity: 2.6,
+      keyPosition: [-5, 2.6, 4],
+      rimColor: '#7d88db',
+      rimIntensity: 0.8,
+      rimPosition: [5, 4, -4],
+    },
+    lightformers: [
+      { form: 'circle', color: '#ffd37a', intensity: 6.5, position: [-6, 2.2, -5], scale: 4.0 },
+      { form: 'rect', color: '#ff7d4d', intensity: 3.0, position: [-6, 1.5, 4], scale: [9, 2.5, 1] },
+      { form: 'rect', color: '#8e5ab8', intensity: 1.8, position: [5, 6, 2], scale: [8, 4, 1] },
+      { form: 'rect', color: '#f5b870', intensity: 1.4, position: [0, -5, -4], scale: [10, 4, 1] },
+    ],
+  },
+  {
+    id: 'forest',
+    label: 'Zen Mist',
+    shortLabel: 'Mist',
+    description: 'Serene misty morning with layered pine ridges and soft diffused dawn light',
+    shaderIndex: 3,
+    previewBackground:
+      'radial-gradient(circle at 68% 48%, rgba(252, 245, 224, 0.78) 0%, rgba(215, 228, 212, 0.3) 26%, transparent 52%), ' +
+      'linear-gradient(180deg, #4b6d75 0%, #87aca8 48%, #d8e3d6 74%, #35504a 79%, #1d312c 100%)',
+    fogColor: '#9eb6b1',
+    fogNear: 6,
+    fogFar: 18,
+    contactShadowColor: '#162621',
+    contactShadowOpacity: 0.35,
+    lighting: {
+      ambientColor: '#dcebe5',
+      ambientIntensity: 0.42,
+      hemiSky: '#cbe0da',
+      hemiGround: '#2d443a',
+      hemiIntensity: 0.9,
+      keyColor: '#f7f1e1',
+      keyIntensity: 2.0,
+      keyPosition: [4, 5, 3],
+      rimColor: '#9ec4bc',
+      rimIntensity: 0.65,
+      rimPosition: [-4, 3, -4],
+    },
+    lightformers: [
+      { form: 'circle', color: '#fcf7e8', intensity: 4.2, position: [5, 4, -5], scale: 5.0 },
+      { form: 'rect', color: '#d7e8e2', intensity: 2.4, position: [-5, 5, 4], scale: [10, 4, 1] },
+      { form: 'rect', color: '#9abbb5', intensity: 1.8, position: [0, 8, 0], scale: [12, 12, 1] },
+      { form: 'rect', color: '#2b443b', intensity: 0.8, position: [0, -6, 0], scale: [14, 14, 1] },
+    ],
+  },
+  {
+    id: 'aurora',
+    label: 'Northern Lights',
+    shortLabel: 'Aurora',
+    description: 'Polar starry night illuminated by flowing emerald, cyan, and violet aurora curtains',
+    shaderIndex: 4,
+    previewBackground:
+      'radial-gradient(ellipse at 35% 38%, rgba(44, 245, 160, 0.75) 0%, rgba(36, 212, 226, 0.32) 34%, transparent 64%), ' +
+      'radial-gradient(ellipse at 72% 28%, rgba(152, 74, 245, 0.58) 0%, transparent 55%), ' +
+      'linear-gradient(180deg, #030916 0%, #091d33 58%, #10334a 80%, #091522 100%)',
+    fogColor: '#0b1d2e',
+    fogNear: 6,
+    fogFar: 18,
+    contactShadowColor: '#030810',
+    contactShadowOpacity: 0.42,
+    lighting: {
+      ambientColor: '#9be8e0',
+      ambientIntensity: 0.34,
+      hemiSky: '#35c7b5',
+      hemiGround: '#0d1a29',
+      hemiIntensity: 0.65,
+      keyColor: '#a6f7eb',
+      keyIntensity: 1.9,
+      keyPosition: [-3, 6, 4],
+      rimColor: '#9b70ff',
+      rimIntensity: 1.1,
+      rimPosition: [4, 3, -4],
+    },
+    lightformers: [
+      { form: 'rect', color: '#38f5a8', intensity: 4.2, position: [-4, 6, -4], scale: [10, 2.5, 1] },
+      { form: 'rect', color: '#38dff0', intensity: 3.4, position: [5, 5, 3], scale: [8, 2.2, 1] },
+      { form: 'rect', color: '#9c5cff', intensity: 3.0, position: [2, 8, -3], scale: [9, 3, 1] },
+      { form: 'circle', color: '#d8f8ff', intensity: 2.5, position: [-5, 3, 5], scale: 3.0 },
+    ],
+  },
+] as const
+
+export const SKYBOX_IDS: readonly SkyboxId[] = SKYBOXES.map((s) => s.id)
+
+const SKYBOX_MAP: Record<SkyboxId, SkyboxPreset> = Object.fromEntries(
+  SKYBOXES.map((s) => [s.id, s])
+) as Record<SkyboxId, SkyboxPreset>
+
+export function isSkyboxId(value: unknown): value is SkyboxId {
+  return typeof value === 'string' && value in SKYBOX_MAP
+}
+
+export function getSkyboxPreset(id?: string): SkyboxPreset {
+  if (id && isSkyboxId(id)) return SKYBOX_MAP[id]
+  return SKYBOX_MAP[DEFAULT_SKYBOX]
+}

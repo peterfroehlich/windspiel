@@ -167,6 +167,11 @@ export const HELP: Record<string, string> = {
     '(it comes out shorter, duller and quieter), or thicken a single tube for extra ' +
     'sustain. Tubes with overrides are highlighted; ⟲ resets one tube to the globals.',
 
+  skybox:
+    '360° 3D environment skybox surrounding the wind chime. Choose between Midnight Stars, ' +
+    'Alpine Day, Golden Sunset, Zen Mist, and Northern Lights. Each skybox also updates the ' +
+    'scene lighting, atmospheric fog, and metallic reflections on the chime tubes.',
+
   topPlate:
     'The suspension plate the whole chime hangs from — canopy, crown, or top disc in ' +
     'trade terms. Choose its shape and size; the suspension circle (Tubes section) must ' +
