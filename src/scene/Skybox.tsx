@@ -393,10 +393,40 @@ vec3 renderAurora(vec3 dir, float time) {
   return col;
 }
 
+// Mode -1: Bright 360-degree photography studio HDRI (used inside <Environment> for Off mode)
+vec3 renderStudioIBL(vec3 dir) {
+  float y = dir.y;
+  float az = atan(dir.z, dir.x + 1e-6);
+
+  vec3 zenith = vec3(0.88, 0.92, 0.98);
+  vec3 horizon = vec3(0.78, 0.82, 0.88);
+  vec3 floorCol = vec3(0.32, 0.34, 0.38);
+
+  vec3 col = y >= 0.0
+    ? mix(horizon, zenith, smoothstep(0.0, 0.75, y))
+    : mix(horizon * 0.72, floorCol, smoothstep(0.0, -0.55, y));
+
+  // Subtle architectural / studio softbox tonal variation around the equator
+  // so metallic cylinders show crisp, realistic reflections from every angle
+  float eqBand = exp(-abs(y - 0.08) * 3.2);
+  float panels = 0.5 + 0.5 * sin(az * 3.0 + 0.7);
+  float fine = 0.5 + 0.5 * cos(az * 5.0 - 0.4);
+  vec3 warmPanel = vec3(1.0, 0.94, 0.86);
+  vec3 coolPanel = vec3(0.84, 0.91, 1.0);
+  col += mix(coolPanel, warmPanel, panels) * eqBand * (0.28 + 0.22 * fine);
+
+  // Soft overhead studio softbox glow
+  col += vec3(0.32, 0.34, 0.38) * smoothstep(0.45, 0.95, y);
+
+  return col;
+}
+
 void main() {
   vec3 dir = normalize(vDir);
   vec3 color;
-  if (uMode == 0) {
+  if (uMode < 0) {
+    color = renderStudioIBL(dir);
+  } else if (uMode == 0) {
     color = renderNight(dir, uTime);
   } else if (uMode == 1) {
     color = renderDay(dir, uTime);
@@ -496,11 +526,9 @@ export function Skybox({ skybox }: { skybox?: SkyboxId | string }) {
         intensity={lighting.rimIntensity}
       />
 
-      {/* Offline procedural IBL environment map matching the skybox for realistic metallic reflections */}
+      {/* Offline procedural IBL environment map matching the skybox (or bright studio IBL in Off mode) */}
       <Environment key={preset.id} resolution={256} frames={1}>
-        {preset.hasSkyDome && (
-          <SkyDomeMesh shaderIndex={preset.shaderIndex} radius={20} followCamera={false} />
-        )}
+        <SkyDomeMesh shaderIndex={preset.shaderIndex} radius={20} followCamera={false} />
         {preset.lightformers.map((lf, idx) => (
           <Lightformer
             key={idx}
